@@ -30,7 +30,8 @@ window.SDX = {
       id: "medieval-life",
       title: "Medieval Life",
       page: "medieval-life.html",
-      cover: "assets/img/games/medieval-life/cover-960.webp",   // official key art (contains the game logo)
+      cover: "assets/img/games/medieval-life/cover-960.webp",
+      icon: "assets/img/games/medieval-life/cover-square-800.webp",   // official key art (contains the game logo)
       short: "A first-person medieval survival game: gather resources, build your own village, hunt, ride and explore an open world through day and night.",
       tags: ["Survival", "Village Building", "Open World"],
 
@@ -58,7 +59,8 @@ window.SDX = {
       id: "mito-box",
       title: "Mito Box",
       page: "mito-box.html",
-      cover: "assets/img/games/mito-box/cover-960.webp",   // key art from the game's main menu (contains the game logo)
+      cover: "assets/img/games/mito-box/cover-960.webp",
+      icon: "assets/img/games/mito-box/logo-256.webp",   // key art from the game's main menu (contains the game logo)
       short: "A colourful creature-collecting adventure: catch and befriend creatures from Indian mythology, ride Garuda, build your own base and play co-op with a friend.",
       tags: ["Adventure", "Creature Collecting", "Co-op"],
 
@@ -83,7 +85,8 @@ window.SDX = {
       id: "drone-life-simulator",
       title: "Drone Life Simulator",
       page: "drone-life-simulator.html",
-      cover: "assets/img/games/drone-life-simulator/cover-960.webp",   // key art from the game's main menu (contains the game logo)
+      cover: "assets/img/games/drone-life-simulator/cover-960.webp",
+      icon: "assets/img/games/drone-life-simulator/logo-256.webp",   // key art from the game's main menu (contains the game logo)
       short: "Build your own drone from real parts, explore a detailed 3D city, complete delivery missions and race through glowing gates. Offline, single player.",
       tags: ["Drone Simulation", "Open World", "Racing"],
 
