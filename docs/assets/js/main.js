@@ -50,6 +50,7 @@
     instagram: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     telegram: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg>',
     arrow: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>',
+    download: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',
     image: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>'
   };
   var iconCache = {};
@@ -118,22 +119,32 @@
 
   /* ---------- Games grid (rendered from site-data.js) ---------- */
   document.querySelectorAll("[data-games-grid]").forEach(function (grid) {
-    var feat = grid.hasAttribute("data-feature-first");
+    // Every game gets the same card (no featured / oversized first card).
     while (grid.firstChild) grid.removeChild(grid.firstChild);
     if (!GAMES.length) { grid.appendChild(el("div", { class: "empty-state" }, [el("p", { text: "No games are published yet. Check back soon!" })])); return; }
     GAMES.forEach(function (g, i) {
-      var page = gamePage(g), cover = safePath(g.cover);
+      var page = gamePage(g), cover = safePath(g.cover), ico = safePath(g.icon), a = g.apk || {};
       var media = el("a", { class: "media", href: page, tabindex: "-1", "aria-hidden": "true" },
-        cover ? [el("img", { src: cover, alt: "", loading: i === 0 ? "eager" : "lazy", decoding: "async", width: "1600", height: "481" })] : []);
-      var tags = el("div", { class: "tags" }, (Array.isArray(g.tags) ? g.tags : []).map(function (t) { return el("span", { class: "tag", text: str(t) }); }));
-      var dl = el("a", { class: "btn btn-ghost btn-sm", "data-download": str(g.id) }, [el("span", { text: "Download" })]);
-      var body = el("div", { class: "body" }, [
-        tags,
-        el("h3", {}, [el("a", { href: page, class: "plain", text: str(g.title) })]),
-        el("p", { text: str(g.short) }),
-        el("div", { class: "actions" }, [el("a", { class: "btn btn-primary btn-sm", href: page }, ["View details ", icon("arrow")]), dl])
+        cover ? [el("img", { src: cover, alt: "", loading: i < 3 ? "eager" : "lazy", decoding: "async", width: "960", height: "540" })] : []);
+      var meta = ["Android"];
+      if (str(a.version).trim()) meta.push("v" + str(a.version).trim());
+      if (str(a.size).trim()) meta.push(str(a.size).trim());
+      var head = el("div", { class: "card-head" }, [
+        ico ? el("img", { class: "app-icon", src: ico, alt: str(g.title) + " icon", width: "64", height: "64", loading: "lazy", decoding: "async" }) : null,
+        el("div", {}, [
+          el("h3", {}, [el("a", { href: page, class: "plain", text: str(g.title) })]),
+          el("p", { class: "card-meta", text: meta.join(" \u2022 ") })
+        ])
       ]);
-      grid.appendChild(el("article", { class: "game-card" + (feat && i === 0 ? " featured" : "") }, [media, body]));
+      var tags = el("div", { class: "tags" }, (Array.isArray(g.tags) ? g.tags : []).map(function (t) { return el("span", { class: "tag", text: str(t) }); }));
+      var dl = el("a", { class: "btn btn-primary btn-sm", "data-download": str(g.id), "data-platform": "android" }, [icon("download"), el("span", { text: "Download" })]);
+      var body = el("div", { class: "body" }, [
+        head,
+        tags,
+        el("p", { class: "card-desc", text: str(g.short) }),
+        el("div", { class: "actions" }, [el("a", { class: "btn btn-ghost btn-sm", href: page }, ["View details ", icon("arrow")]), dl])
+      ]);
+      grid.appendChild(el("article", { class: "game-card" }, [media, body]));
     });
   });
   document.querySelectorAll("[data-download]").forEach(wireDownload);
