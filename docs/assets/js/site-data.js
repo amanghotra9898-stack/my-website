@@ -78,6 +78,37 @@ window.SDX = {
         { src: "assets/img/games/mito-box/screen-3-base-building.webp",    thumb: "assets/img/games/mito-box/screen-3-base-building-thumb.webp",    alt: "Loading-screen art: building a wooden base with creature companions" },
         { src: "assets/img/games/mito-box/screen-4-temple-battle.webp",    thumb: "assets/img/games/mito-box/screen-4-temple-battle-thumb.webp",    alt: "Loading-screen art: battling a giant serpent at an ancient temple" }
       ]
+    },
+    {
+      id: "drone-life-simulator",
+      title: "Drone Life Simulator",
+      page: "drone-life-simulator.html",
+      cover: "assets/img/games/drone-life-simulator/cover-960.webp",   // key art from the game's main menu (contains the game logo)
+      short: "Build your own drone from real parts, explore a detailed 3D city, complete delivery missions and race through glowing gates. Offline, single player.",
+      tags: ["Drone Simulation", "Open World", "Racing"],
+
+      downloads: {
+        // Paste the GitHub Releases asset URL here once DroneLifeSimulator.apk is uploaded
+        // (expected: https://github.com/amanghotra9898-stack/my-website/releases/download/drone-life-simulator-v2.3.0/DroneLifeSimulator.apk,
+        //  SHA-256 a3e0ed2ca6f3f9fa50874d25c96bf4b430a291bb9305aed8567a7c35ffc64d88).
+        // While empty, every download button for this game stays hidden.
+        android: "",
+        web: ""
+      },
+      apk: {
+        version: "2.3.0",
+        size: "61 MB"
+      },
+
+      // Real in-game screenshots from the Android build
+      screenshots: [
+        { src: "assets/img/games/drone-life-simulator/screen-1-main-menu.webp",    thumb: "assets/img/games/drone-life-simulator/screen-1-main-menu-thumb.webp",    alt: "Drone Life Simulator main menu on the rooftop helipad at sunset" },
+        { src: "assets/img/games/drone-life-simulator/screen-2-drone-flight.webp", thumb: "assets/img/games/drone-life-simulator/screen-2-drone-flight-thumb.webp", alt: "Flying a camera drone over a city street with the flight HUD: battery, GPS, altitude and speed" },
+        { src: "assets/img/games/drone-life-simulator/screen-3-drone-shop.webp",   thumb: "assets/img/games/drone-life-simulator/screen-3-drone-shop-thumb.webp",   alt: "The Drone Shop: drone blueprints with performance stats and the parts each one needs" },
+        { src: "assets/img/games/drone-life-simulator/screen-4-campaign.webp",     thumb: "assets/img/games/drone-life-simulator/screen-4-campaign-thumb.webp",     alt: "Campaign mission select: 15 missions across three acts" },
+        { src: "assets/img/games/drone-life-simulator/screen-5-city-cars.webp",    thumb: "assets/img/games/drone-life-simulator/screen-5-city-cars-thumb.webp",    alt: "Parked cars and buildings in the city" },
+        { src: "assets/img/games/drone-life-simulator/screen-6-park.webp",         thumb: "assets/img/games/drone-life-simulator/screen-6-park-thumb.webp",         alt: "Trees, grass and houses in a city park" }
+      ]
     }
   ]
 };
