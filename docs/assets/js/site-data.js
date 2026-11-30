@@ -91,11 +91,7 @@ window.SDX = {
       tags: ["Drone Simulation", "Open World", "Racing"],
 
       downloads: {
-        // Paste the GitHub Releases asset URL here once DroneLifeSimulator.apk is uploaded
-        // (expected: https://github.com/amanghotra9898-stack/my-website/releases/download/drone-life-simulator-v2.3.0/DroneLifeSimulator.apk,
-        //  SHA-256 a3e0ed2ca6f3f9fa50874d25c96bf4b430a291bb9305aed8567a7c35ffc64d88).
-        // While empty, every download button for this game stays hidden.
-        android: "",
+        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/DroneLifeSimulator.apk/DroneLifeSimulator_v2.3.apk",   // GitHub Releases asset (SHA-256 a3e0ed2ca6f3f9fa50874d25c96bf4b430a291bb9305aed8567a7c35ffc64d88)
         web: ""
       },
       apk: {
