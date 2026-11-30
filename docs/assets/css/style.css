@@ -408,4 +408,4 @@ a.keyart:hover{transform:translateY(-4px);box-shadow:0 28px 70px rgba(0,0,0,.6),
   .hero-trio a{border-radius:14px}
   .trio-highlights{gap:14px}
 }
-@media (max-width:380px){.game-card .tags .tag{font-size:.66rem;padding:4px 8px}}
+@media (max-width:380px){.game-card .tags .tag{font-size:.66rem;padding:4px 8px}.game-card .actions .btn{white-space:nowrap;font-size:.78rem;letter-spacing:.02em;gap:6px}}
