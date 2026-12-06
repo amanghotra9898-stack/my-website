@@ -120,11 +120,7 @@ window.SDX = {
         size: "68 MB"
       },
 
-      screenshots: [
-        { src: "assets/img/games/oggy-escape/screenshot-1.webp", thumb: "assets/img/games/oggy-escape/screenshot-1-thumb.webp", alt: "Oggy Escape gameplay screenshot" },
-        { src: "assets/img/games/oggy-escape/screenshot-2.webp", thumb: "assets/img/games/oggy-escape/screenshot-2-thumb.webp", alt: "Oggy Escape house exploration" },
-        { src: "assets/img/games/oggy-escape/screenshot-3.webp", thumb: "assets/img/games/oggy-escape/screenshot-3-thumb.webp", alt: "Oggy Escape puzzle gameplay" }
-      ]
+      screenshots: []
     }
   ]
 };
