@@ -1,122 +1,41 @@
 
-/* =====================================================================
-   SDX PLAYS — SITE DATA
-   ===================================================================== */
-window.SDX = {
-  site: {
-    name: "SDX PLAYS",
-    tagline: "Play • Explore • Enjoy",
-    email: "",
-    businessEmail: "",
-  },
-
-  social: {
-    youtube: "",
-    instagram: "",
-    discord: "",
-    telegram: ""
-  },
-
+window.SDX_SITE_DATA = {
   games: [
     {
       id: "medieval-life",
       title: "Medieval Life",
-      page: "medieval-life.html",
-      cover: "assets/img/games/medieval-life/cover-960.webp",
-      icon: "assets/img/games/medieval-life/cover-square-800.webp",
-      short: "A first-person medieval survival game: gather resources, build your own village, hunt, ride and explore an open world through day and night.",
-      tags: ["Survival", "Village Building", "Open World"],
-
+      description: "Build your village, explore the medieval world and survive.",
       downloads: {
-        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/medieval-life-v1.2.3/Game.apk",
+        android: "",
         web: ""
-      },
-      apk: {
-        version: "1.2.3",
-        size: "202 MB"
-      },
-
-      screenshots: [
-        { src: "assets/img/games/medieval-life/screenshot-1-village.webp", thumb: "assets/img/games/medieval-life/screenshot-1-village-thumb.webp", alt: "Villagers walking through the village square on a summer morning" },
-        { src: "assets/img/games/medieval-life/screenshot-2-night.webp", thumb: "assets/img/games/medieval-life/screenshot-2-night-thumb.webp", alt: "The village at night under a starry sky, lit by lanterns" },
-        { src: "assets/img/games/medieval-life/screenshot-3-build.webp", thumb: "assets/img/games/medieval-life/screenshot-3-build-thumb.webp", alt: "Placing a wooden house blueprint in first person with the hammer" }
-      ]
+      }
     },
-
     {
       id: "mito-box",
       title: "Mito Box",
-      page: "mito-box.html",
-      cover: "assets/img/games/mito-box/cover-960.webp",
-      icon: "assets/img/games/mito-box/logo-256.webp",
-      short: "A colourful creature-collecting adventure: catch and befriend creatures from Indian mythology, ride Garuda, build your own base and play co-op with a friend.",
-      tags: ["Adventure", "Creature Collecting", "Co-op"],
-
+      description: "Explore a fantasy creature survival adventure.",
       downloads: {
-        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/mito-box-v1.1.0/MitoBox.apk",
+        android: "",
         web: ""
-      },
-      apk: {
-        version: "1.1.0",
-        size: "118 MB"
-      },
-
-      screenshots: [
-        { src: "assets/img/games/mito-box/screen-1-main-menu.webp", thumb: "assets/img/games/mito-box/screen-1-main-menu-thumb.webp", alt: "Mito Box main menu" },
-        { src: "assets/img/games/mito-box/screen-2-character-select.webp", thumb: "assets/img/games/mito-box/screen-2-character-select-thumb.webp", alt: "Character selection screen" },
-        { src: "assets/img/games/mito-box/screen-3-base-building.webp", thumb: "assets/img/games/mito-box/screen-3-base-building-thumb.webp", alt: "Base building gameplay" },
-        { src: "assets/img/games/mito-box/screen-4-temple-battle.webp", thumb: "assets/img/games/mito-box/screen-4-temple-battle-thumb.webp", alt: "Temple battle gameplay" }
-      ]
+      }
     },
-
     {
       id: "drone-life-simulator",
       title: "Drone Life Simulator",
-      page: "drone-life-simulator.html",
-      cover: "assets/img/games/drone-life-simulator/cover-960.webp",
-      icon: "assets/img/games/drone-life-simulator/logo-256.webp",
-      short: "Build your own drone from real parts, explore a detailed 3D city, complete delivery missions and race through glowing gates. Offline, single player.",
-      tags: ["Drone Simulation", "Open World", "Racing"],
-
+      description: "Build, customize and fly your own drones.",
       downloads: {
-        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/DroneLifeSimulator.apk/DroneLifeSimulator_v2.3.apk",
+        android: "",
         web: ""
-      },
-      apk: {
-        version: "2.3.0",
-        size: "61 MB"
-      },
-
-      screenshots: [
-        { src: "assets/img/games/drone-life-simulator/screen-1-main-menu.webp", thumb: "assets/img/games/drone-life-simulator/screen-1-main-menu-thumb.webp", alt: "Drone Life Simulator main menu" },
-        { src: "assets/img/games/drone-life-simulator/screen-2-drone-flight.webp", thumb: "assets/img/games/drone-life-simulator/screen-2-drone-flight-thumb.webp", alt: "Drone flying over a city" },
-        { src: "assets/img/games/drone-life-simulator/screen-3-drone-shop.webp", thumb: "assets/img/games/drone-life-simulator/screen-3-drone-shop-thumb.webp", alt: "Drone shop" },
-        { src: "assets/img/games/drone-life-simulator/screen-4-campaign.webp", thumb: "assets/img/games/drone-life-simulator/screen-4-campaign-thumb.webp", alt: "Campaign mission select" },
-        { src: "assets/img/games/drone-life-simulator/screen-5-city-cars.webp", thumb: "assets/img/games/drone-life-simulator/screen-5-city-cars-thumb.webp", alt: "City cars" },
-        { src: "assets/img/games/drone-life-simulator/screen-6-park.webp", thumb: "assets/img/games/drone-life-simulator/screen-6-park-thumb.webp", alt: "City park" }
-      ]
+      }
     },
-
     {
       id: "oggy-escape",
       title: "Oggy Escape",
-      page: "oggy-escape.html",
-      cover: "assets/img/games/oggy-escape/cover-960.webp",
-      icon: "assets/img/games/oggy-escape/logo-256.webp",
-      short: "A first-person stealth and escape adventure. Explore a mysterious house, find hidden keys, solve puzzles and rescue your friends.",
-      tags: ["Stealth", "Escape", "Adventure"],
-
+      description: "Play as Joey, explore Oggy's house, solve puzzles and rescue your friends.",
       downloads: {
-        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/oggy-escape-v1.0/Oggy-Escape-v1.0.apk",
+        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/oggy-escape-v1.0/Oggy.Escape.v1.0.apk",
         web: ""
-      },
-
-      apk: {
-        version: "1.0",
-        size: ""
-      },
-
-      screenshots: []
+      }
     }
   ]
 };
