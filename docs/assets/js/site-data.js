@@ -117,7 +117,7 @@ window.SDX = {
 
       apk: {
         version: "1.0",
-        size: "118 MB"
+        size: "68 MB"
       },
 
       screenshots: [
