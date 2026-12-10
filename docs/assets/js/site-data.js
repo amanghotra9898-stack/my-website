@@ -121,6 +121,35 @@ window.SDX = {
       },
 
       screenshots: []
+    },
+
+    {
+      id: "chai-wala",
+      title: "Chai Wala",
+      page: "chai-wala.html",
+      cover: "assets/img/games/chai-wala/cover-960.webp",
+      icon: "assets/img/games/chai-wala/logo-256.webp",
+      short: "Run your own roadside chai stall, make chai, fry samosas and survive funny customers who roast you.",
+      tags: ["Simulation", "Cooking", "Comedy"],
+
+      downloads: {
+        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/chai-wala-v1.1/ChaiWala_v1.1.apk",
+        web: ""
+      },
+
+      apk: {
+        version: "1.1",
+        size: "72 MB"
+      },
+
+      screenshots: [
+        { src: "assets/img/games/chai-wala/screen-1-main-menu.webp", thumb: "assets/img/games/chai-wala/screen-1-main-menu-thumb.webp", alt: "Chai Wala main menu with the chai stall and customers" },
+        { src: "assets/img/games/chai-wala/screen-2-chai-stall.webp", thumb: "assets/img/games/chai-wala/screen-2-chai-stall-thumb.webp", alt: "Day 1 at the chai stall with the street outside" },
+        { src: "assets/img/games/chai-wala/screen-3-making-chai.webp", thumb: "assets/img/games/chai-wala/screen-3-making-chai-thumb.webp", alt: "Making chai at the counter with gas, patila and ingredients" },
+        { src: "assets/img/games/chai-wala/screen-4-sharma-uncle.webp", thumb: "assets/img/games/chai-wala/screen-4-sharma-uncle-thumb.webp", alt: "Sharma Uncle waiting for his chai" },
+        { src: "assets/img/games/chai-wala/screen-5-pehelwan.webp", thumb: "assets/img/games/chai-wala/screen-5-pehelwan-thumb.webp", alt: "The pehelwan customer at the stall" },
+        { src: "assets/img/games/chai-wala/screen-6-how-to-play.webp", thumb: "assets/img/games/chai-wala/screen-6-how-to-play-thumb.webp", alt: "How to play screen with chai and samosa steps" }
+      ]
     }
   ]
 };
