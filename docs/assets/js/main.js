@@ -193,6 +193,22 @@
     apply();
   });
 
+  /* ---------- "New game" bar under the header (always the newest released game) ---------- */
+  document.querySelectorAll("[data-new-game]").forEach(function (bar) {
+    var g = NEWEST[0]; if (!g) return;
+    var page = gamePage(g), ic = safePath(g.icon) || safePath(g.cover);
+    var dl = downloadBtn(g, "btn-sm", "Download");
+    bar.appendChild(el("div", { class: "container ng-inner" }, [
+      el("span", { class: "ng-label", text: "New game" }),
+      el("a", { class: "ng-game", href: page }, [
+        ic ? el("img", { src: ic, alt: "", width: "40", height: "40" }) : null,
+        el("span", { class: "ng-text" }, [el("strong", { text: str(g.title) }), el("span", { text: str(g.short) })])
+      ]),
+      el("div", { class: "ng-actions" }, [dl, el("a", { class: "btn btn-ghost btn-sm", href: page, text: "Details" })])
+    ]));
+    bar.hidden = false;
+  });
+
   /* ---------- Featured banner (home) ---------- */
   var feat = document.querySelector("[data-featured]");
   if (feat && NEWEST.length) {

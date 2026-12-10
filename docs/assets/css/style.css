@@ -378,3 +378,21 @@ a.plain:hover{color:var(--accent)}
 @media (max-width:1024px){.container.section{padding-left:24px;padding-right:24px}}
 @media (max-width:860px){.container.section{padding-left:16px;padding-right:16px}}
 .ml-titlebar{align-items:center}
+/* New game bar */
+.new-game-bar{background:var(--accent-soft);border-bottom:1px solid #d3e1fb}
+.ng-inner{display:flex;align-items:center;gap:16px;min-height:64px;padding-top:10px;padding-bottom:10px}
+.ng-label{flex:none;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:var(--accent);padding:4px 8px;border-radius:3px}
+.ng-game{display:flex;align-items:center;gap:12px;flex:1;min-width:0;color:var(--text)}
+.ng-game:hover{text-decoration:none;color:var(--text)}
+.ng-game img{width:40px;height:40px;border-radius:var(--radius);object-fit:cover;flex:none;border:1px solid #d3e1fb}
+.ng-text{display:flex;flex-direction:column;min-width:0}
+.ng-text strong{font-size:.98rem}
+.ng-text span{font-size:.86rem;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ng-actions{display:flex;gap:8px;flex:none}
+@media (max-width:860px){
+  .ng-inner{flex-wrap:wrap;gap:10px}
+  .ng-label{order:0}
+  .ng-game{order:1;flex-basis:100%}
+  .ng-actions{order:2;flex-basis:100%}
+  .ng-actions .btn{flex:1}
+}
