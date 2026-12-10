@@ -153,6 +153,7 @@
       el("div", { class: "body" }, [
         el("h3", {}, [title]),
         el("p", { class: "card-meta", text: metaLine(g) }),
+        g.comingSoon ? null : el("p", { class: "card-stats", "data-stats": str(g.id), hidden: "" }),
         el("p", { class: "card-desc", text: str(g.short) }),
         el("div", { class: "actions" }, actions)
       ])
@@ -209,6 +210,124 @@
     bar.hidden = false;
   });
 
+  /* ---------- Ratings + download counts (from /api/ratings and /api/downloads) ---------- */
+  var RATINGS = null, DLS = null;
+  function fmtCount(n) {
+    if (n >= 1e6) return (Math.round(n / 1e5) / 10) + "M";
+    if (n >= 1e3) return (Math.round(n / 100) / 10) + "K";
+    return String(n);
+  }
+  function dlCount(g) {
+    if (!DLS || !g) return null;
+    var u = safeHttps(g.downloads && g.downloads.android);
+    return u && typeof DLS[u] === "number" ? DLS[u] : null;
+  }
+  function fillStats() {
+    document.querySelectorAll("[data-stats]").forEach(function (n) {
+      var g = gameById(n.getAttribute("data-stats")); if (!g) return;
+      var r = RATINGS && RATINGS[g.id], d = dlCount(g), kids = [];
+      if (r && r.count) kids.push(el("span", { class: "stars-inline", "aria-label": r.avg + " out of 5 stars from " + r.count + " ratings" }, [el("b", { text: "★ " + r.avg.toFixed(1) }), " (" + fmtCount(r.count) + ")"]));
+      if (d !== null) kids.push(el("span", { text: fmtCount(d) + (d === 1 ? " download" : " downloads") }));
+      while (n.firstChild) n.removeChild(n.firstChild);
+      kids.forEach(function (k, i) { if (i) n.appendChild(document.createTextNode(" · ")); n.appendChild(k); });
+      n.hidden = kids.length === 0;
+    });
+  }
+  function getJSON(url) {
+    return fetch(url, { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  if (document.querySelector("[data-stats], [data-reviews]") || document.querySelector("[data-games-grid]")) {
+    getJSON("/api/ratings").then(function (j) { if (j && typeof j === "object" && !j.error) { RATINGS = j; fillStats(); } });
+    getJSON("/api/downloads").then(function (j) { if (j && typeof j === "object" && !j.error) { DLS = j; fillStats(); } });
+  }
+
+  /* ---------- Reviews section on game pages ---------- */
+  document.querySelectorAll("[data-reviews]").forEach(function (box) {
+    var g = gameById(box.getAttribute("data-reviews")); if (!g) return;
+    var DEV_KEY = "sdx-device-id", device = "";
+    try { device = localStorage.getItem(DEV_KEY) || ""; if (!/^[a-f0-9-]{16,64}$/.test(device)) { device = (crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + "-" + Math.random().toString(16).slice(2)).replace(/[^a-f0-9-]/gi, "").toLowerCase(); localStorage.setItem(DEV_KEY, device); } } catch (e) { device = ""; }
+    var avgEl = el("div", { class: "rv-avg", text: "–" }), starsEl = el("div", { class: "rv-stars", "aria-hidden": "true" }), countEl = el("p", { class: "rv-count", text: "No ratings yet" });
+    var bars = el("div", { class: "rv-bars" });
+    var list = el("ol", { class: "rv-list" });
+    var picked = 0, starBtns = [];
+    var picker = el("div", { class: "rv-pick", role: "radiogroup", "aria-label": "Your rating" });
+    var LABELS = ["Bad", "Okay", "Good", "Very good", "Excellent"];
+    var pickLabel = el("span", { class: "rv-pick-label", text: "Tap a star to rate" });
+    function paint(n) { starBtns.forEach(function (b, i) { b.classList.toggle("on", i < n); b.setAttribute("aria-checked", i + 1 === picked ? "true" : "false"); }); pickLabel.textContent = n ? LABELS[n - 1] : "Tap a star to rate"; }
+    for (var i = 1; i <= 5; i++) (function (n) {
+      var b = el("button", { type: "button", class: "rv-star", role: "radio", "aria-checked": "false", "aria-label": n + (n === 1 ? " star" : " stars"), text: "★" });
+      b.addEventListener("click", function () { picked = n; paint(n); msg.textContent = ""; });
+      b.addEventListener("mouseenter", function () { paint(n); });
+      b.addEventListener("mouseleave", function () { paint(picked); });
+      starBtns.push(b); picker.appendChild(b);
+    })(i);
+    var nameIn = el("input", { id: "rv-name", type: "text", maxlength: "40", autocomplete: "nickname", placeholder: "Your name" });
+    var textIn = el("textarea", { id: "rv-text", maxlength: "500", rows: "4", placeholder: "What did you like? What should we improve?" });
+    var counter = el("span", { class: "rv-counter", text: "0 / 500" });
+    textIn.addEventListener("input", function () { counter.textContent = textIn.value.length + " / 500"; });
+    var msg = el("p", { class: "rv-msg", role: "status", "aria-live": "polite" });
+    var submit = el("button", { type: "submit", class: "btn btn-primary", text: "Submit review" });
+    var form = el("form", { class: "rv-form", novalidate: "" }, [
+      el("h3", { text: "Rate this game" }),
+      el("div", { class: "rv-pick-row" }, [picker, pickLabel]),
+      el("label", { for: "rv-name", text: "Name" }), nameIn,
+      el("label", { for: "rv-text", text: "Review (optional)" }), textIn, counter,
+      el("div", { class: "rv-actions" }, [submit, msg])
+    ]);
+    function fmtDate(ms) { var d = new Date(ms); return isNaN(d) ? "" : d.getDate() + " " + MONTHS[d.getMonth()] + " " + d.getFullYear(); }
+    function render(j) {
+      avgEl.textContent = j.count ? j.avg.toFixed(1) : "–";
+      starsEl.textContent = ""; var full = Math.round(j.avg || 0);
+      for (var s = 1; s <= 5; s++) starsEl.appendChild(el("span", { class: s <= full ? "on" : "", text: "★" }));
+      countEl.textContent = j.count ? fmtCount(j.count) + (j.count === 1 ? " rating" : " ratings") : "No ratings yet. Be the first!";
+      while (bars.firstChild) bars.removeChild(bars.firstChild);
+      for (var k = 5; k >= 1; k--) {
+        var n = (j.dist && j.dist[k - 1]) || 0, pct = j.count ? Math.round(n / j.count * 100) : 0;
+        var fill = el("span", { class: "rv-fill" }); fill.style.width = pct + "%";
+        bars.appendChild(el("div", { class: "rv-bar" }, [el("span", { text: String(k) }), el("span", { class: "rv-track" }, [fill]), el("span", { class: "rv-n", text: fmtCount(n) })]));
+      }
+      if (j.reviews) {
+        while (list.firstChild) list.removeChild(list.firstChild);
+        if (!j.reviews.length) list.appendChild(el("li", { class: "rv-empty", text: "No written reviews yet." }));
+        j.reviews.forEach(function (r) {
+          var st = ""; for (var s = 1; s <= 5; s++) st += s <= r.stars ? "★" : "☆";
+          list.appendChild(el("li", { class: "rv-item" }, [
+            el("div", { class: "rv-head" }, [el("strong", { text: str(r.name) }), el("span", { class: "rv-item-stars", "aria-label": r.stars + " stars", text: st }), el("time", { text: fmtDate(r.at) })]),
+            el("p", { text: str(r.text) })
+          ]));
+        });
+      }
+    }
+    function load() { getJSON("/api/reviews?game=" + encodeURIComponent(g.id)).then(function (j) { if (j && !j.error) { box.hidden = false; render(j); } }); }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (!picked) { msg.textContent = "Please choose 1 to 5 stars."; return; }
+      if (!device) { msg.textContent = "Your browser blocked saving. Please allow site storage and try again."; return; }
+      submit.disabled = true; msg.textContent = "Sending…";
+      fetch("/api/reviews", { method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ game: g.id, stars: picked, name: nameIn.value, text: textIn.value, device: device }) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, j: j }; }); })
+        .then(function (res) {
+          submit.disabled = false;
+          if (!res.ok) { msg.textContent = str(res.j.error) || "Could not send. Please try again."; return; }
+          msg.textContent = "Thank you! Your review is live.";
+          try { localStorage.setItem("sdx-reviewed-" + g.id, String(picked)); } catch (e2) {}
+          load();
+          if (RATINGS) { RATINGS[g.id] = { avg: res.j.avg, count: res.j.count }; fillStats(); }
+        })
+        .catch(function () { submit.disabled = false; msg.textContent = "Network error. Please try again."; });
+    });
+    try { var prev = parseInt(localStorage.getItem("sdx-reviewed-" + g.id) || "0", 10); if (prev >= 1 && prev <= 5) { picked = prev; paint(prev); submit.textContent = "Update review"; } } catch (e) {}
+    box.appendChild(el("h2", { id: "rv-h", text: "Ratings & reviews" }));
+    box.appendChild(el("div", { class: "rv-grid" }, [
+      el("div", { class: "rv-summary panel" }, [el("div", { class: "rv-score" }, [avgEl, el("div", {}, [starsEl, countEl])]), bars]),
+      form
+    ]));
+    box.appendChild(el("h3", { class: "rv-list-h", text: "Player reviews" }));
+    box.appendChild(list);
+    load();
+  });
+
   /* ---------- Featured banner (home) ---------- */
   var feat = document.querySelector("[data-featured]");
   if (feat && NEWEST.length) {
@@ -225,6 +344,7 @@
       fLabel.textContent = g.id === NEW_ID ? "New release" : "Featured";
       while (fFacts.firstChild) fFacts.removeChild(fFacts.firstChild);
       [fact("Genre", str(g.genre)), fact("Released", releaseLabel(g)), fact("Version", str(a.version) ? "v" + str(a.version) : ""), fact("Size", str(a.size))].forEach(function (n) { if (n) fFacts.appendChild(n); });
+      var fs = feat.querySelector("[data-f-stats]"); if (fs) { fs.setAttribute("data-stats", str(g.id)); fillStats(); }
       fDl.setAttribute("data-download", str(g.id)); wireDownload(fDl);
       if (strip) strip.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === g.id ? "true" : "false"); });
     }
@@ -249,6 +369,7 @@
         el("div", {}, [
           el("h3", {}, [el("a", { class: "plain", href: page, text: str(g.title) })]),
           el("p", { class: "r-meta", text: bits.filter(Boolean).join(" · ") }),
+          el("p", { class: "card-stats", "data-stats": str(g.id), hidden: "" }),
           releaseLabel(g) ? el("span", { class: "r-date", text: "Released " + releaseLabel(g) }) : null
         ]),
         downloadBtn(g, "btn-sm")
