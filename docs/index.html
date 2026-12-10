@@ -9,7 +9,7 @@
 <title>SDX PLAYS — Independent Game Development Studio</title>
 <meta name="description" content="SDX PLAYS is an independent game development studio. Play, explore and enjoy our games, starting with Medieval Life, a first-person medieval survival and village-building game.">
 <link rel="canonical" href="https://sdx-plays.pages.dev/">
-<meta name="theme-color" content="#060b1a">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SDX PLAYS">
 <meta property="og:title" content="SDX PLAYS — Independent Game Development Studio">
@@ -31,107 +31,96 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=20261130-3">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=20261210-1">
 <script type="application/ld+json">[{"@context":"https://schema.org","@type":"Organization","name":"SDX PLAYS","url":"https://sdx-plays.pages.dev/","logo":"https://sdx-plays.pages.dev/assets/img/icon-512.png","description":"Independent game development studio."},{"@context":"https://schema.org","@type":"WebSite","name":"SDX PLAYS","url":"https://sdx-plays.pages.dev/"}]</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site-header">
   <nav class="container nav" aria-label="Main">
-    <button class="icon-btn menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
-    <a class="brand" href="index.html" aria-label="SDX PLAYS home"><img src="assets/img/logo.webp" alt="SDX PLAYS" width="600" height="311"></a>
-    <ul class="nav-links" id="nav-links"><li><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a></li><li><a href="games.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-2.2 2.4A2.6 2.6 0 0 1 3 17.2l-.9-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9Zm9.5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><span>Games</span></a></li><li><a href="about.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2Zm0-8h-2V7h2Z"/></svg><span>About</span></a></li><li><a href="contact.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L20 7H4Z"/></svg><span>Contact</span></a></li></ul>
+    <a class="brand" href="index.html" aria-label="SDX PLAYS home"><img src="assets/img/logo-dark.webp" alt="SDX PLAYS" width="600" height="311"></a>
+    <ul class="nav-links" id="nav-links"><li><a href="index.html" aria-current="page">Home</a></li><li><a href="games.html">Games</a></li><li><a href="index.html#latest">Latest</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
     <div class="nav-actions">
-      <button class="icon-btn" data-open-search aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
-      <a class="btn btn-primary btn-sm" href="games.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-2.2 2.4A2.6 2.6 0 0 1 3 17.2l-.9-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9Zm9.5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><span>All Games</span></a>
+      <button class="search-trigger" type="button" data-open-search aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search games</span><kbd>/</kbd></button>
+      <button class="icon-btn nav-search-icon" type="button" data-open-search aria-label="Search games"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></button>
     </div>
   </nav>
 </header>
+<aside class="new-game-bar" data-new-game aria-label="New game" hidden></aside>
 <main id="main">
-<section class="hero" data-slider aria-roledescription="carousel" aria-label="Featured">
-  <div class="hero-slide hero-split is-active">
-    <div class="container split-hero">
-      <div class="hero-content">
-        <span class="eyebrow">SDX PLAYS &middot; 3 games out now</span>
-        <h1>Play our games</h1>
-        <p class="lead">Build a medieval village, befriend mythic creatures or build and race your own drones. Three free Android games from SDX PLAYS.</p>
-        <div class="hero-ctas">
-          <a class="btn btn-primary" href="games.html">Explore games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a>
-          <a class="btn btn-ghost" href="about.html">About the studio</a>
+<h1 class="sr-only">SDX PLAYS — free Android games</h1>
+<section class="featured" data-featured aria-labelledby="f-title">
+  <div class="container">
+    <div class="featured-grid">
+      <a class="featured-media" data-f-media href="chai-wala.html" tabindex="-1" aria-hidden="true"><img data-f-img src="assets/img/games/chai-wala/cover-1600.webp" alt="Chai Wala key art" width="1600" height="900" fetchpriority="high"></a>
+      <div class="featured-info">
+        <span class="featured-label" data-f-label>New release</span>
+        <div class="featured-title"><img data-f-icon src="assets/img/games/chai-wala/logo-256.webp" alt="Chai Wala icon" width="56" height="56"><h2 id="f-title" data-f-title>Chai Wala</h2></div>
+        <p data-f-desc>Run your own roadside chai stall, make chai, fry samosas and survive funny customers who roast you.</p>
+        <ul class="featured-facts" data-f-facts></ul>
+        <div class="featured-actions">
+          <a class="btn btn-primary" data-f-dl data-download="chai-wala" data-platform="android"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg><span>Download APK</span></a>
+          <a class="btn btn-ghost" data-f-more href="chai-wala.html">View details</a>
         </div>
       </div>
-      <div class="hero-trio"><a href="medieval-life.html" aria-label="Medieval Life game page"><img src="assets/img/games/medieval-life/cover-square-800.webp" alt="Medieval Life key art" width="800" height="800" fetchpriority="high"><span>Medieval Life</span></a><a href="mito-box.html" aria-label="Mito Box game page"><img src="assets/img/games/mito-box/cover-square-800.webp" alt="Mito Box key art" width="800" height="800"><span>Mito Box</span></a><a href="drone-life-simulator.html" aria-label="Drone Life Simulator game page"><img src="assets/img/games/drone-life-simulator/cover-square-800.webp" alt="Drone Life Simulator key art" width="800" height="800"><span>Drone Life Simulator</span></a></div>
     </div>
+    <div class="featured-strip" data-f-strip aria-label="Choose a featured game"></div>
   </div>
-  <div class="hero-slide studio" aria-hidden="true">
-    <div class="container"><div class="hero-content">
-      <img class="hero-logo" src="assets/img/logo.webp" alt="SDX PLAYS" width="600" height="311">
-      <p class="lead">An independent game development studio. Play &bull; Explore &bull; Enjoy.</p>
-      <div class="hero-ctas"><a class="btn btn-primary" href="games.html">Explore games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a><a class="btn btn-ghost" href="about.html">About the studio</a></div>
-    </div></div>
-  </div>
-  <div class="hero-dots" role="tablist" aria-label="Choose slide"></div>
-  <span class="hero-edge l" aria-hidden="true"></span>
 </section>
 
-<section class="section" aria-labelledby="games-h">
+<section class="section alt" id="latest" aria-labelledby="latest-h">
   <div class="container">
-    <div class="section-head"><svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-2.2 2.4A2.6 2.6 0 0 1 3 17.2l-.9-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9Zm9.5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><h2 id="games-h">Our Games</h2><span class="line" aria-hidden="true"></span><a class="btn btn-ghost btn-sm" href="games.html">All games <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
+    <div class="section-head"><div><h2 id="latest-h">Latest releases</h2><p>The newest games and updates from the studio.</p></div><a class="section-link" href="games.html">View all games</a></div>
+    <ul class="release-list" data-latest="4"></ul>
+  </div>
+</section>
+
+<section class="section" id="catalog" aria-labelledby="games-h">
+  <div class="container">
+    <div class="section-head"><div><h2 id="games-h">All games</h2><p>Free Android games from SDX PLAYS. No account needed.</p></div></div>
+    <div class="catalog-tools">
+      <div class="chips" data-catalog-chips role="group" aria-label="Game categories"></div>
+      <div class="catalog-search"><label class="sr-only" for="catalog-q">Search games</label><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="catalog-q" type="search" placeholder="Search by name or genre" autocomplete="off" data-catalog-search></div>
+    </div>
+    <p class="catalog-count" data-catalog-count aria-live="polite"></p>
     <div class="game-grid" data-games-grid>
-      <noscript><p>Our games: <a href="medieval-life.html">Medieval Life</a>, <a href="mito-box.html">Mito Box</a> and <a href="drone-life-simulator.html">Drone Life Simulator</a>.</p></noscript>
+      <noscript><p>Our games: <a href="medieval-life.html">Medieval Life</a>, <a href="mito-box.html">Mito Box</a>, <a href="drone-life-simulator.html">Drone Life Simulator</a>, <a href="oggy-escape.html">Oggy Escape</a> and <a href="chai-wala.html">Chai Wala</a>.</p></noscript>
     </div>
   </div>
 </section>
 
-<section class="section pt0" aria-labelledby="hl-h">
-  <div class="container">
-    <span class="eyebrow">Inside our games</span>
-    <h2 id="hl-h">Something for every player</h2>
-    <div class="trio-highlights"><article class="panel"><div class="hl-head"><img src="assets/img/games/medieval-life/cover-square-800.webp" alt="Medieval Life icon" width="52" height="52" loading="lazy"><h3>Medieval Life</h3></div><ul><li>First-person medieval open world</li><li>Gather, craft and build your own village</li><li>Hunt, ride and explore through day and night</li></ul><a class="btn btn-ghost btn-sm" href="medieval-life.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></article><article class="panel"><div class="hl-head"><img src="assets/img/games/mito-box/logo-256.webp" alt="Mito Box icon" width="52" height="52" loading="lazy"><h3>Mito Box</h3></div><ul><li>Catch creatures from Indian mythology</li><li>Ride Garuda and build your own base</li><li>Two-player co-op on the same Wi-Fi</li></ul><a class="btn btn-ghost btn-sm" href="mito-box.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></article><article class="panel"><div class="hl-head"><img src="assets/img/games/drone-life-simulator/logo-256.webp" alt="Drone Life Simulator icon" width="52" height="52" loading="lazy"><h3>Drone Life Simulator</h3></div><ul><li>Build your own drone from real parts</li><li>Delivery missions and drone races</li><li>Offline single player</li></ul><a class="btn btn-ghost btn-sm" href="drone-life-simulator.html">View details <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></article></div>
-  </div>
-</section>
-
-<section class="section pt0" aria-labelledby="studio-h">
-  <div class="container">
-    <div class="panel split">
-      <div><span class="eyebrow">The studio</span><h2 id="studio-h">Welcome to SDX PLAYS</h2>
-      <p>SDX PLAYS is an independent game development studio creating games that are fun to play, rewarding to explore and built to run well on the devices players actually own.</p>
-      <a class="btn btn-ghost" href="about.html">Learn more <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></a></div>
-      <div class="center"><img class="logo-showcase" src="assets/img/logo.webp" alt="" width="600" height="311" loading="lazy"></div>
-    </div>
-  </div>
-</section>
-
-<section class="section pt0" aria-label="Why SDX PLAYS">
-  <div class="container"><div class="feature-bar">
-  <div class="item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-2.2 2.4A2.6 2.6 0 0 1 3 17.2l-.9-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9Zm9.5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><div><strong>Built by Gamers</strong><span>Games we love to play</span></div></div>
-  <div class="item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg><div><strong>Mobile-Friendly</strong><span>Made with phones in mind</span></div></div>
-  <div class="item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 3h12l4 6-10 12L2 9Zm1.2 2L5 8.5h4L10.5 5ZM13.5 5 15 8.5h4L16.8 5Zm-2.7 0L9.3 8.5h5.4L13.2 5ZM4.6 10.5l6.1 7.3-2.2-7.3Zm6 0 1.4 5.5 1.6-5.5Zm5.1 0-2.4 7.3 6.1-7.3Z"/></svg><div><strong>Quality First</strong><span>Polished, steady updates</span></div></div>
-  <div class="item"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a9 9 0 0 0-9 9v6a3 3 0 0 0 3 3h2v-8H5v-1a7 7 0 0 1 14 0v1h-3v8h3v1h-5v2h5a2 2 0 0 0 2-2v-10a9 9 0 0 0-9-9Z"/></svg><div><strong>Player Support</strong><span>We listen to feedback</span></div></div>
-</div>
-    <div class="follow-row"><strong>Follow us</strong><div class="socials" data-socials></div></div>
+<section class="section alt" aria-labelledby="studio-h">
+  <div class="container studio-strip">
+    <div><span class="eyebrow">The studio</span><h2 id="studio-h">Made by SDX PLAYS</h2><p>An independent studio building games that run well on the phones players actually own. <a href="about.html">About us</a></p></div>
+    <div><h3>Free to download</h3><p>Every game is a free APK download, straight from this site.</p></div>
+    <div><h3>Offline play</h3><p>No internet connection or account needed once installed.</p></div>
+    <div><h3>Made for phones</h3><p>Touch controls and graphics settings tuned for budget devices.</p></div>
   </div>
 </section>
 </main>
 <footer class="site-footer">
   <div class="container">
-    <div class="footer-grid">
-      <a class="brand" href="index.html" aria-label="SDX PLAYS home"><img src="assets/img/logo.webp" alt="SDX PLAYS" width="600" height="311" loading="lazy"></a>
-      <ul class="footer-links"><li><a href="index.html">Home</a></li><li><a href="games.html">Games</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="medieval-life.html">Medieval Life</a></li><li><a href="mito-box.html">Mito Box</a></li><li><a href="drone-life-simulator.html">Drone Life Simulator</a></li></ul>
-      <div class="socials" data-socials aria-label="Social media"></div>
-      <button class="icon-btn js-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+    <div class="footer-cols">
+      <div class="footer-about">
+        <a class="brand" href="index.html" aria-label="SDX PLAYS home"><img src="assets/img/logo-dark.webp" alt="SDX PLAYS" width="600" height="311" loading="lazy"></a>
+        <p>Independent game studio making free, offline games for Android phones.</p>
+        <div class="socials" data-socials aria-label="Social media"></div>
+      </div>
+      <div><h2>Games</h2><ul><li><a href="medieval-life.html">Medieval Life</a></li><li><a href="mito-box.html">Mito Box</a></li><li><a href="drone-life-simulator.html">Drone Life Simulator</a></li><li><a href="oggy-escape.html">Oggy Escape</a></li><li><a href="chai-wala.html">Chai Wala</a></li></ul></div>
+      <div><h2>Browse</h2><ul><li><a href="games.html">All games</a></li><li><a href="index.html#latest">Latest releases</a></li><li><a href="games.html#catalog">Categories</a></li></ul></div>
+      <div><h2>Studio</h2><ul><li><a href="about.html">About SDX PLAYS</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <p class="copyright">&copy; <span id="year">2026</span> SDX PLAYS. All rights reserved. Play &bull; Explore &bull; Enjoy</p>
+    <div class="copyright"><p>&copy; <span id="year">2026</span> SDX PLAYS. All rights reserved.</p><p>Play &bull; Explore &bull; Enjoy</p></div>
   </div>
 </footer>
-<nav class="tabbar" aria-label="Mobile"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 2 11.5h3V21h5.5v-6h3v6H19v-9.5h3z"/></svg><span>Home</span></a><a href="games.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.5 6h9a5.5 5.5 0 0 1 5.4 6.6l-.9 4.6a2.6 2.6 0 0 1-4.5 1.2L14.3 16H9.7l-2.2 2.4A2.6 2.6 0 0 1 3 17.2l-.9-4.6A5.5 5.5 0 0 1 7.5 6Zm-.5 3v1.5H5.5v1.5H7v1.5h1.5V12H10v-1.5H8.5V9Zm9.5.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Zm-2 2a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"/></svg><span>Games</span></a><a href="about.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm1 15h-2v-6h2Zm0-8h-2V7h2Z"/></svg><span>About</span></a><a href="contact.html"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 7.2L20 7H4Z"/></svg><span>Contact</span></a></nav>
+<nav class="tabbar" aria-label="Mobile"><a href="index.html" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="games.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg><span>Games</span></a><button type="button" data-open-search><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Search</span></button><a href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>About</span></a></nav>
 <div class="search-overlay" id="search-overlay" role="dialog" aria-modal="true" aria-label="Search">
   <button class="icon-btn close" aria-label="Close search">&times;</button>
   <div class="search-box"><label class="sr-only" for="q">Search SDX PLAYS</label><input id="q" type="search" placeholder="Search games and pages…" autocomplete="off"><ul class="search-results"></ul></div>
 </div>
 <button class="icon-btn to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
-<script src="assets/js/site-data.js?v=20261130-3"></script>
-<script src="assets/js/main.js?v=20261130-3"></script>
+<script src="assets/js/site-data.js?v=20261210-1"></script>
+<script src="assets/js/main.js?v=20261210-1"></script>
 </body>
 </html>
