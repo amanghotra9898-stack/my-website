@@ -96,7 +96,7 @@
       b.setAttribute("href", url);
       b.removeAttribute("target");
       b.setAttribute("rel", "noopener");
-      b.setAttribute("download", "Game.apk");
+      b.setAttribute("download", url.split("/").pop());
       b.hidden = false;
     } else if (url) { setExternal(b, url); b.hidden = false; }
     else { b.removeAttribute("href"); b.hidden = true; }
@@ -117,34 +117,126 @@
     });
   }
 
-  /* ---------- Games grid (rendered from site-data.js) ---------- */
+  /* ---------- Shared helpers for store sections ---------- */
+  var MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function released(g) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(str(g && g.released)); return m ? m : null; }
+  function releaseLabel(g) { var m = released(g); return m ? MONTHS[parseInt(m[2], 10) - 1] + " " + m[1] : ""; }
+  var LIVE = GAMES.filter(function (g) { return g && !g.comingSoon; });
+  var NEWEST = LIVE.slice().sort(function (a, b) { return str(b.released).localeCompare(str(a.released)); });
+  var NEW_ID = NEWEST.length ? NEWEST[0].id : "";
+  function metaLine(g) {
+    var a = g.apk || {}, bits = [str(g.genre) || (Array.isArray(g.tags) ? str(g.tags[0]) : "")];
+    if (g.comingSoon) bits.push("Coming soon");
+    else if (str(a.size).trim()) bits.push(str(a.size).trim());
+    return bits.filter(Boolean).join(" · ");
+  }
+  function coverEl(g, eager) {
+    var cover = safePath(g.cover);
+    if (cover) return el("img", { src: cover, alt: "", loading: eager ? "eager" : "lazy", decoding: "async", width: "960", height: "540" });
+    return el("div", { class: "cover-placeholder" }, [el("strong", { text: str(g.title) }), el("small", { text: "Artwork coming soon" })]);
+  }
+  function downloadBtn(g, cls, label) {
+    if (g.comingSoon) return el("span", { class: "btn btn-primary " + cls, "aria-disabled": "true", text: "Coming soon" });
+    return el("a", { class: "btn btn-primary " + cls, "data-download": str(g.id), "data-platform": "android" }, [icon("download"), el("span", { text: label || "Download" })]);
+  }
+  function gameCard(g, i) {
+    var page = safePath(g.page);
+    var mediaKids = [coverEl(g, i < 4)];
+    if (g.comingSoon) mediaKids.push(el("span", { class: "badge", text: "Coming soon" }));
+    else if (g.id === NEW_ID) mediaKids.push(el("span", { class: "badge new", text: "New" }));
+    var media = page ? el("a", { class: "media", href: page, tabindex: "-1", "aria-hidden": "true" }, mediaKids) : el("div", { class: "media" }, mediaKids);
+    var title = page ? el("a", { href: page, class: "plain", text: str(g.title) }) : document.createTextNode(str(g.title));
+    var actions = [downloadBtn(g, "btn-sm")];
+    if (page) actions.push(el("a", { class: "btn btn-ghost btn-sm", href: page, text: "Details" }));
+    return el("article", { class: "game-card", "data-cats": (Array.isArray(g.categories) ? g.categories : []).concat(g.comingSoon ? ["Coming soon"] : []).join("|"), "data-text": (str(g.title) + " " + str(g.short) + " " + (g.tags || []).join(" ")).toLowerCase() }, [
+      media,
+      el("div", { class: "body" }, [
+        el("h3", {}, [title]),
+        el("p", { class: "card-meta", text: metaLine(g) }),
+        el("p", { class: "card-desc", text: str(g.short) }),
+        el("div", { class: "actions" }, actions)
+      ])
+    ]);
+  }
+
+  /* ---------- Games grid + search + categories ---------- */
   document.querySelectorAll("[data-games-grid]").forEach(function (grid) {
-    // Every game gets the same card (no featured / oversized first card).
     while (grid.firstChild) grid.removeChild(grid.firstChild);
     if (!GAMES.length) { grid.appendChild(el("div", { class: "empty-state" }, [el("p", { text: "No games are published yet. Check back soon!" })])); return; }
-    GAMES.forEach(function (g, i) {
-      var page = gamePage(g), cover = safePath(g.cover), ico = safePath(g.icon), a = g.apk || {};
-      var media = el("a", { class: "media", href: page, tabindex: "-1", "aria-hidden": "true" },
-        cover ? [el("img", { src: cover, alt: "", loading: i < 3 ? "eager" : "lazy", decoding: "async", width: "960", height: "540" })] : []);
-      var meta = ["Android"];
-      if (str(a.version).trim()) meta.push("v" + str(a.version).trim());
-      if (str(a.size).trim()) meta.push(str(a.size).trim());
-      var head = el("div", { class: "card-head" }, [
-        ico ? el("img", { class: "app-icon", src: ico, alt: str(g.title) + " icon", width: "64", height: "64", loading: "lazy", decoding: "async" }) : null,
+    var cards = GAMES.map(function (g, i) { var c = gameCard(g, i); grid.appendChild(c); return c; });
+    var empty = el("div", { class: "empty-state", hidden: "" }, [el("p", { text: "No games match your search." })]);
+    grid.appendChild(empty);
+    var scope = grid.closest("section") || document;
+    var input = scope.querySelector("[data-catalog-search]"), chipBox = scope.querySelector("[data-catalog-chips]"), count = scope.querySelector("[data-catalog-count]");
+    var cat = "All";
+    function apply() {
+      var q = input ? input.value.trim().toLowerCase().slice(0, 80) : "", shown = 0;
+      cards.forEach(function (c) {
+        var ok = (cat === "All" || c.getAttribute("data-cats").split("|").indexOf(cat) > -1) && (!q || c.getAttribute("data-text").indexOf(q) > -1);
+        c.hidden = !ok; if (ok) shown++;
+      });
+      empty.hidden = shown > 0;
+      if (count) count.textContent = shown + (shown === 1 ? " game" : " games");
+    }
+    if (chipBox) {
+      var cats = ["All"];
+      GAMES.forEach(function (g) { var c = str(g.genre); if (c && !g.comingSoon && cats.indexOf(c) < 0) cats.push(c); });
+      GAMES.forEach(function (g) { var c = str(g.genre); if (c && g.comingSoon && cats.indexOf(c) < 0) cats.push(c); });
+      if (GAMES.some(function (g) { return g.comingSoon; })) cats.push("Coming soon");
+      cats.forEach(function (c) {
+        var b = el("button", { type: "button", class: "chip", "aria-pressed": c === cat ? "true" : "false", text: c });
+        b.addEventListener("click", function () { cat = c; chipBox.querySelectorAll(".chip").forEach(function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); apply(); });
+        chipBox.appendChild(b);
+      });
+    }
+    if (input) input.addEventListener("input", apply);
+    apply();
+  });
+
+  /* ---------- Featured banner (home) ---------- */
+  var feat = document.querySelector("[data-featured]");
+  if (feat && NEWEST.length) {
+    var fImg = feat.querySelector("[data-f-img]"), fMedia = feat.querySelector("[data-f-media]"), fIcon = feat.querySelector("[data-f-icon]"),
+        fTitle = feat.querySelector("[data-f-title]"), fDesc = feat.querySelector("[data-f-desc]"), fFacts = feat.querySelector("[data-f-facts]"),
+        fDl = feat.querySelector("[data-f-dl]"), fMore = feat.querySelector("[data-f-more]"), fLabel = feat.querySelector("[data-f-label]"), strip = feat.querySelector("[data-f-strip]");
+    function fact(label, val) { return val ? el("li", {}, [el("span", { text: label }), document.createTextNode(val)]) : null; }
+    function showFeat(g) {
+      var page = gamePage(g), a = g.apk || {};
+      fImg.src = safePath(g.hero) || safePath(g.cover) || fImg.src; fImg.alt = str(g.title) + " key art";
+      fMedia.setAttribute("href", page); fMore.setAttribute("href", page);
+      var ic = safePath(g.icon); if (ic) { fIcon.src = ic; fIcon.alt = str(g.title) + " icon"; fIcon.hidden = false; } else fIcon.hidden = true;
+      fTitle.textContent = str(g.title); fDesc.textContent = str(g.short);
+      fLabel.textContent = g.id === NEW_ID ? "New release" : "Featured";
+      while (fFacts.firstChild) fFacts.removeChild(fFacts.firstChild);
+      [fact("Genre", str(g.genre)), fact("Released", releaseLabel(g)), fact("Version", str(a.version) ? "v" + str(a.version) : ""), fact("Size", str(a.size))].forEach(function (n) { if (n) fFacts.appendChild(n); });
+      fDl.setAttribute("data-download", str(g.id)); wireDownload(fDl);
+      if (strip) strip.querySelectorAll("button").forEach(function (b) { b.setAttribute("aria-pressed", b.getAttribute("data-id") === g.id ? "true" : "false"); });
+    }
+    if (strip) NEWEST.forEach(function (g) {
+      var b = el("button", { type: "button", "data-id": str(g.id), "aria-pressed": "false", "aria-label": "Feature " + str(g.title) }, [
+        safePath(g.cover) ? el("img", { src: safePath(g.cover), alt: "", loading: "lazy", width: "960", height: "540" }) : null, el("span", { text: str(g.title) })]);
+      b.addEventListener("click", function () { showFeat(g); });
+      strip.appendChild(b);
+    });
+    showFeat(NEWEST[0]);
+  }
+
+  /* ---------- Latest releases ---------- */
+  document.querySelectorAll("[data-latest]").forEach(function (list) {
+    while (list.firstChild) list.removeChild(list.firstChild);
+    NEWEST.slice(0, parseInt(list.getAttribute("data-latest") || "4", 10)).forEach(function (g) {
+      var page = gamePage(g), a = g.apk || {}, bits = [str(g.genre)];
+      if (str(a.version)) bits.push("v" + str(a.version));
+      if (str(a.size)) bits.push(str(a.size));
+      list.appendChild(el("li", { class: "release" }, [
+        el("a", { class: "thumb", href: page, tabindex: "-1", "aria-hidden": "true" }, [coverEl(g, false)]),
         el("div", {}, [
-          el("h3", {}, [el("a", { href: page, class: "plain", text: str(g.title) })]),
-          el("p", { class: "card-meta", text: meta.join(" \u2022 ") })
-        ])
-      ]);
-      var tags = el("div", { class: "tags" }, (Array.isArray(g.tags) ? g.tags : []).map(function (t) { return el("span", { class: "tag", text: str(t) }); }));
-      var dl = el("a", { class: "btn btn-primary btn-sm", "data-download": str(g.id), "data-platform": "android" }, [icon("download"), el("span", { text: "Download" })]);
-      var body = el("div", { class: "body" }, [
-        head,
-        tags,
-        el("p", { class: "card-desc", text: str(g.short) }),
-        el("div", { class: "actions" }, [el("a", { class: "btn btn-ghost btn-sm", href: page }, ["View details ", icon("arrow")]), dl])
-      ]);
-      grid.appendChild(el("article", { class: "game-card" }, [media, body]));
+          el("h3", {}, [el("a", { class: "plain", href: page, text: str(g.title) })]),
+          el("p", { class: "r-meta", text: bits.filter(Boolean).join(" · ") }),
+          releaseLabel(g) ? el("span", { class: "r-date", text: "Released " + releaseLabel(g) }) : null
+        ]),
+        downloadBtn(g, "btn-sm")
+      ]));
     });
   });
   document.querySelectorAll("[data-download]").forEach(wireDownload);
@@ -229,13 +321,13 @@
       { title: "About SDX PLAYS", url: "about.html", text: "about studio team independent game development" },
       { title: "Contact", url: "contact.html", text: "contact email social support" }
     ];
-    var items = GAMES.map(function (g) {
+    var items = LIVE.map(function (g) {
       return { title: str(g.title), url: gamePage(g), img: safePath(g.cover), text: (str(g.title) + " " + str(g.short) + " " + (Array.isArray(g.tags) ? g.tags.join(" ") : "")).toLowerCase() };
     }).concat(pages);
     function render(q) {
       q = q.trim().toLowerCase().slice(0, 80);
       while (res.firstChild) res.removeChild(res.firstChild);
-      var hits = q ? items.filter(function (it) { return (it.title + " " + it.text).toLowerCase().indexOf(q) > -1; }) : items.slice(0, GAMES.length);
+      var hits = q ? items.filter(function (it) { return (it.title + " " + it.text).toLowerCase().indexOf(q) > -1; }) : items.slice(0, LIVE.length);
       if (!hits.length) { res.appendChild(el("li", { class: "none", text: "No results for “" + q + "”." })); return; }
       hits.forEach(function (h) {
         res.appendChild(el("li", {}, [el("a", { href: h.url }, [h.img ? el("img", { src: h.img, alt: "" }) : null, el("strong", { text: h.title })])]));

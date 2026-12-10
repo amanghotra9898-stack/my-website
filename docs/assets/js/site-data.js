@@ -24,9 +24,13 @@ window.SDX = {
       title: "Medieval Life",
       page: "medieval-life.html",
       cover: "assets/img/games/medieval-life/cover-960.webp",
+      hero: "assets/img/games/medieval-life/cover-1600.webp",
       icon: "assets/img/games/medieval-life/cover-square-800.webp",
       short: "A first-person medieval survival game: gather resources, build your own village, hunt, ride and explore an open world through day and night.",
       tags: ["Survival", "Village Building", "Open World"],
+      genre: "Survival",
+      categories: ["Survival", "Open World"],
+      released: "2026-11-17",
 
       downloads: {
         android: "https://github.com/amanghotra9898-stack/my-website/releases/download/medieval-life-v1.2.3/Game.apk",
@@ -50,9 +54,13 @@ window.SDX = {
       title: "Mito Box",
       page: "mito-box.html",
       cover: "assets/img/games/mito-box/cover-960.webp",
+      hero: "assets/img/games/mito-box/cover-1600.webp",
       icon: "assets/img/games/mito-box/logo-256.webp",
       short: "A colourful creature-collecting adventure: catch and befriend creatures from Indian mythology, ride Garuda, build your own base and play co-op with a friend.",
       tags: ["Adventure", "Creature Collecting", "Co-op"],
+      genre: "Adventure",
+      categories: ["Adventure", "Multiplayer"],
+      released: "2026-11-20",
 
       downloads: {
         android: "https://github.com/amanghotra9898-stack/my-website/releases/download/mito-box-v1.1.0/MitoBox.apk",
@@ -77,9 +85,13 @@ window.SDX = {
       title: "Drone Life Simulator",
       page: "drone-life-simulator.html",
       cover: "assets/img/games/drone-life-simulator/cover-960.webp",
+      hero: "assets/img/games/drone-life-simulator/cover-1600.webp",
       icon: "assets/img/games/drone-life-simulator/logo-256.webp",
       short: "Build your own drone from real parts, explore a detailed 3D city, complete delivery missions and race through glowing gates. Offline, single player.",
       tags: ["Drone Simulation", "Open World", "Racing"],
+      genre: "Simulation",
+      categories: ["Simulation", "Racing", "Open World"],
+      released: "2026-11-30",
 
       downloads: {
         android: "https://github.com/amanghotra9898-stack/my-website/releases/download/DroneLifeSimulator.apk/DroneLifeSimulator_v2.3.apk",
@@ -109,6 +121,9 @@ window.SDX = {
       icon: "assets/img/games/oggy-escape/logo-256.webp",
       short: "Play as Joey, explore Oggy's house, solve puzzles, find keys and rescue your friends in a fun stealth escape adventure.",
       tags: ["Stealth", "Puzzle", "Escape"],
+      genre: "Puzzle",
+      categories: ["Puzzle", "Stealth"],
+      released: "2026-12-06",
 
       downloads: {
         android: "https://github.com/amanghotra9898-stack/my-website/releases/download/oggy-escape-v1.0/Oggy.Escape.v1.0.apk",
@@ -128,9 +143,13 @@ window.SDX = {
       title: "Chai Wala",
       page: "chai-wala.html",
       cover: "assets/img/games/chai-wala/cover-960.webp",
+      hero: "assets/img/games/chai-wala/cover-1600.webp",
       icon: "assets/img/games/chai-wala/logo-256.webp",
       short: "Run your own roadside chai stall, make chai, fry samosas and survive funny customers who roast you.",
       tags: ["Simulation", "Cooking", "Comedy"],
+      genre: "Simulation",
+      categories: ["Simulation", "Casual"],
+      released: "2026-12-10",
 
       downloads: {
         android: "https://github.com/amanghotra9898-stack/my-website/releases/download/chai-wala-v1.1/ChaiWala_v1.1.apk",
@@ -150,6 +169,22 @@ window.SDX = {
         { src: "assets/img/games/chai-wala/screen-5-pehelwan.webp", thumb: "assets/img/games/chai-wala/screen-5-pehelwan-thumb.webp", alt: "The pehelwan customer at the stall" },
         { src: "assets/img/games/chai-wala/screen-6-how-to-play.webp", thumb: "assets/img/games/chai-wala/screen-6-how-to-play-thumb.webp", alt: "How to play screen with chai and samosa steps" }
       ]
+    },
+    {
+      id: "the-last-trail",
+      title: "The Last Trail",
+      page: "",
+      cover: "",
+      icon: "",
+      short: "An open-world western action adventure set in the 1890s frontier. In development.",
+      tags: ["Action", "Open World", "Western"],
+      genre: "Action",
+      categories: ["Action", "Open World"],
+      released: "",
+      comingSoon: true,
+      downloads: { android: "", web: "" },
+      apk: { version: "", size: "" },
+      screenshots: []
     }
   ]
 };
