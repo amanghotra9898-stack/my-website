@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
+		<title>Dirt Rush Rally - Play free in your browser | SDX PLAYS</title>
+		<meta name="description" content="Dirt Rush Rally by SDX PLAYS: a free 3D cartoon rally racing game in your browser. Drift through a forest stage, race friends online in rooms of up to 4, or chase the world-best ghost.">
+		<link rel="stylesheet" href="game.css">
+		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png">
+		<link rel="apple-touch-icon" href="index.apple-touch-icon.png">
+	</head>
+	<body>
+		<canvas id="canvas">Your browser does not support the canvas tag.</canvas>
+		<noscript>Dirt Rush Rally needs JavaScript to run.</noscript>
+		<div id="status">
+			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="index.png" alt="">
+			<progress id="status-progress"></progress>
+			<div id="status-notice"></div>
+		</div>
+		<script src="server.js"></script>
+		<script src="wasm-join.js"></script>
+		<script src="index.js"></script>
+		<script src="boot.js"></script>
+	</body>
+</html>
