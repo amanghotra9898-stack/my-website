@@ -171,6 +171,30 @@ window.SDX = {
       ]
     },
     {
+      id: "dirt-rush-rally",
+      title: "Dirt Rush Rally",
+      page: "dirt-rush-rally.html",
+      play: "play/dirt-rush-rally/",
+      cover: "assets/img/games/dirt-rush-rally/cover-960.webp",
+      hero: "assets/img/games/dirt-rush-rally/cover-1600.webp",
+      icon: "assets/img/games/dirt-rush-rally/logo-256.webp",
+      short: "Cartoon rally racing right in your browser: drift through a pine forest stage, race up to 4 friends online or chase the world-best ghost. No download.",
+      tags: ["Racing", "Rally", "Multiplayer"],
+      genre: "Racing",
+      categories: ["Racing", "Multiplayer"],
+      released: "2026-12-15",
+
+      downloads: { android: "", web: "" },
+
+      apk: { version: "1.0", size: "" },
+
+      screenshots: [
+        { src: "assets/img/games/dirt-rush-rally/screen-1-main-menu.webp", thumb: "assets/img/games/dirt-rush-rally/screen-1-main-menu-thumb.webp", alt: "Dirt Rush Rally main menu with the Red Fury rally car at the start line" },
+        { src: "assets/img/games/dirt-rush-rally/screen-2-race-controls.webp", thumb: "assets/img/games/dirt-rush-rally/screen-2-race-controls-thumb.webp", alt: "Racing on the forest dirt road with the steering wheel, pedals, handbrake and speedometer" },
+        { src: "assets/img/games/dirt-rush-rally/screen-3-ghost-race.webp", thumb: "assets/img/games/dirt-rush-rally/screen-3-ghost-race-thumb.webp", alt: "Racing against a see-through ghost car at the start gate" }
+      ]
+    },
+    {
       id: "the-last-trail",
       title: "The Last Trail",
       page: "",
