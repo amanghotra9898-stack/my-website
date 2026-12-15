@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sdx-plays.pages.dev/sitemap.xml
+Sitemap: https://sdxplays.online/sitemap.xml
