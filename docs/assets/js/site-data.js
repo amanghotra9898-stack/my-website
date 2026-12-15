@@ -38,7 +38,7 @@ window.SDX = {
       apk: { version: "1.0", size: "" },
 
       screenshots: [
-        { src: "assets/img/games/dirt-rush-rally/screen-1-main-menu.webp", thumb: "assets/img/games/dirt-rush-rally/screen-1-main-menu-thumb.webp", alt: "Dirt Rush Rally main menu with the Red Fury rally car at the start line" },
+        { src: "assets/img/games/dirt-rush-rally/screen-1-main-menu.webp", thumb: "assets/img/games/dirt-rush-rally/screen-1-main-menu-thumb.webp", alt: "Dirt Rush Rally main menu with the 3D Red Fury rally car on the turntable" },
         { src: "assets/img/games/dirt-rush-rally/screen-2-race-controls.webp", thumb: "assets/img/games/dirt-rush-rally/screen-2-race-controls-thumb.webp", alt: "Racing on the forest dirt road with the steering wheel, pedals, handbrake and speedometer" },
         { src: "assets/img/games/dirt-rush-rally/screen-3-ghost-race.webp", thumb: "assets/img/games/dirt-rush-rally/screen-3-ghost-race-thumb.webp", alt: "Racing against a see-through ghost car at the start gate" }
       ]
