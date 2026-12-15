@@ -27,7 +27,7 @@ window.SDX = {
       cover: "assets/img/games/dirt-rush-rally/cover-960.webp",
       hero: "assets/img/games/dirt-rush-rally/cover-1600.webp",
       icon: "assets/img/games/dirt-rush-rally/logo-256.webp",
-      short: "Cartoon rally racing right in your browser: drift through a pine forest stage, race up to 4 friends online or chase the world-best ghost. No download.",
+      short: "Cartoon rally racing right in your browser: five maps from forest to desert and snow, race up to 4 friends online or chase the world-best ghost. No download.",
       tags: ["Racing", "Rally", "Multiplayer"],
       genre: "Racing",
       categories: ["Racing", "Multiplayer"],
