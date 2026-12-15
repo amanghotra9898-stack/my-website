@@ -1,5 +1,5 @@
 // Shared helpers for the public SDX PLAYS APIs (ratings, reviews, downloads).
-export const GAMES = new Set(["medieval-life", "mito-box", "drone-life-simulator", "oggy-escape", "chai-wala"]);
+export const GAMES = new Set(["medieval-life", "mito-box", "drone-life-simulator", "chai-wala"]);
 
 const HEADERS = {
   "Content-Type": "application/json; charset=utf-8",

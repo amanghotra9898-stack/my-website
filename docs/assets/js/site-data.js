@@ -114,31 +114,6 @@ window.SDX = {
     },
 
     {
-      id: "oggy-escape",
-      title: "Oggy Escape",
-      page: "oggy-escape.html",
-      cover: "assets/img/games/oggy-escape/cover-960.webp",
-      icon: "assets/img/games/oggy-escape/logo-256.webp",
-      short: "Play as Joey, explore Oggy's house, solve puzzles, find keys and rescue your friends in a fun stealth escape adventure.",
-      tags: ["Stealth", "Puzzle", "Escape"],
-      genre: "Puzzle",
-      categories: ["Puzzle", "Stealth"],
-      released: "2026-12-06",
-
-      downloads: {
-        android: "https://github.com/amanghotra9898-stack/my-website/releases/download/oggy-escape-v1.0/Oggy.Escape.v1.0.apk",
-        web: ""
-      },
-
-      apk: {
-        version: "1.0",
-        size: "68 MB"
-      },
-
-      screenshots: []
-    },
-
-    {
       id: "chai-wala",
       title: "Chai Wala",
       page: "chai-wala.html",
