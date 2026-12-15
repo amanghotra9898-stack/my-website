@@ -26,3 +26,17 @@ https://:version.sdx-plays.pages.dev/*
   Content-Type: application/vnd.android.package-archive
   Content-Disposition: attachment
   X-Robots-Tag: noindex
+
+# Dirt Rush Rally browser game (Godot Web): needs WebAssembly, audio autoplay,
+# fullscreen and a WebSocket to the multiplayer server.
+/play/dirt-rush-rally/*
+  ! Content-Security-Policy
+  ! Permissions-Policy
+  ! X-Frame-Options
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://*.workers.dev wss://*.workers.dev; worker-src 'self' blob:; font-src 'self' data:; base-uri 'self'; form-action 'none'; frame-ancestors 'self'; object-src 'none'; upgrade-insecure-requests
+  Permissions-Policy: autoplay=(self), fullscreen=(self), gamepad=(self), camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  X-Frame-Options: SAMEORIGIN
+  Cache-Control: public, max-age=3600
+
+/play/dirt-rush-rally/*.wasm.part*
+  Content-Type: application/octet-stream

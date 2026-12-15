@@ -50,6 +50,7 @@
     instagram: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>',
     telegram: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.2 13 1.4 11.5c-1-.3-1-1 .2-1.5L20.5 2.8c.9-.3 1.6.2 1.4 1.5Z"/></svg>',
     arrow: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m9 18 6-6-6-6"/></svg>',
+    play: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>',
     download: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16"/></svg>',
     image: '<svg ' + SVG_NS + ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 17-5-5-8 8"/></svg>'
   };
@@ -90,6 +91,14 @@
   }
   function wireDownload(b) {
     var g = gameById(b.getAttribute("data-download"));
+    var play = safePath(g && g.play);
+    if (play) {
+      // Browser game: open the game page in the same tab, no download
+      b.setAttribute("href", play); b.removeAttribute("target"); b.removeAttribute("download");
+      var lbl = b.querySelector("span"); if (lbl) lbl.textContent = "Play in Browser";
+      var svg = b.querySelector("svg"); if (svg) b.replaceChild(icon("play"), svg);
+      b.hidden = false; return;
+    }
     var url = downloadUrl(g, b.getAttribute("data-platform") || "any");
     if (url && /\.apk(?:[?#]|$)/i.test(url)) {
       // Direct APK file: download in the same tab (no blank new tab, no extra page)
@@ -109,6 +118,7 @@
     // APK version / size labels (only real values from site-data.js)
     document.querySelectorAll("[data-apk-meta]").forEach(function (n) {
       var g = gameById(n.getAttribute("data-apk-meta")), a = (g && g.apk) || {};
+      if (g && g.play) { n.textContent = "Free \u2022 No download \u2022 Plays in your browser"; return; }
       var parts = [];
       if (str(a.version).trim()) parts.push("Version " + str(a.version).trim());
       if (str(a.size).trim()) parts.push(str(a.size).trim());
@@ -127,6 +137,7 @@
   function metaLine(g) {
     var a = g.apk || {}, bits = [str(g.genre) || (Array.isArray(g.tags) ? str(g.tags[0]) : "")];
     if (g.comingSoon) bits.push("Coming soon");
+    else if (g.play) bits.push("Play in browser");
     else if (str(a.size).trim()) bits.push(str(a.size).trim());
     return bits.filter(Boolean).join(" · ");
   }
